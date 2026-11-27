@@ -8,7 +8,6 @@ package onitama.modele;
  *
  * @author Utilisateur
  */
-public class carte {
     
 public class Carte {
 
@@ -48,9 +47,4 @@ public class Carte {
 
         return false;
     }
-}
-
-     
-
-    
 }
