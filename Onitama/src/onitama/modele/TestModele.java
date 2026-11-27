@@ -4,15 +4,31 @@ On changera le nom plus tard
 
 
 package onitama.modele;
+import onitama.console.MainConsole;
 
 public class TestModele {
 
     public static void main(String[] args) {
-        System.out.println("Tests du modele Onitama");
+        // System.out.println("Tests du modele Onitama");
+        // Partie du pion
         Pion maitre = new Pion("rouge", "maitre");
         Pion disciple = new Pion("bleu", "disciple");
         System.out.println(maitre.getCouleur());   // attendu : rouge
         System.out.println(maitre.estMaitre());    // attendu : true
         System.out.println(disciple.estMaitre());  // attendu : false
+        
+        // Partie du plateau
+        Plateau p = new Plateau();
+        p.initialiser();
+        System.out.println(p.getPion(0, 2).estMaitre());          // true
+        System.out.println(p.estTempleAdverse("bleu", 0, 2));     // true
+        p.placer(0, 2, null);
+        System.out.println(p.estTempleAdverse("bleu", 0, 2));     // true
+        
+        // Partie de la console
+        Plateau vide = new Plateau();
+        MainConsole.afficherPlateau(vide);
+        vide.initialiser();
+        MainConsole.afficherPlateau(vide);
     }
 }
