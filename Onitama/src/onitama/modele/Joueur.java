@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package onitama.modele;
-
+import onitama.modele.carte.Carte; 
 /**
  *
  * @author Marmotte En Tongs
@@ -13,7 +13,7 @@ public class Joueur {
     private String couleur;
     private Carte[] main;
     
-    public Joueur(String nom, String couleur, String main){
+    public Joueur(String nom, String couleur, Carte[] main){
         this.nom = nom;
         this.couleur = couleur;
         this.main = main;
@@ -29,8 +29,8 @@ public class Joueur {
         return main[index];
     }
     public Carte remplacerCarte(int index, Carte nouvellecarte){
-        Carte reference = main[i];
-        main[i] = nouvellecarte;
+        Carte reference = main[index];
+        main[index] = nouvellecarte;
         return reference;
     }
     
