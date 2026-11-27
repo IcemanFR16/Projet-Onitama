@@ -30,5 +30,19 @@ public class TestModele {
         MainConsole.afficherPlateau(vide);
         vide.initialiser();
         MainConsole.afficherPlateau(vide);
+        
+        // Partie des cartes
+        Carte dragon = new Carte("Dragon", "rouge",
+                new int[][]{{1, -2}, {1, 2}, {-1, -1}, {-1, 1}});
+        System.out.println(dragon.autorise("rouge", 1, 2));    // true
+        System.out.println(dragon.autorise("rouge", -1, -2));  // false
+        System.out.println(dragon.autorise("bleu", 1, 2));     // false
+        System.out.println(dragon.autorise("bleu", -1, -2));   // true
+        
+        // Partie du catalogue
+        java.util.ArrayList<Carte> cartes = CatalogueCartes.creer();
+        System.out.println(cartes.size());   // 16
+        System.out.println(cartes.get(0).getNom() + " / " + cartes.get(0).getSceau()); // Tigre / bleu
+        System.out.println(cartes.get(1).getNom() + " / " + cartes.get(1).getSceau()); // Dragon / rouge
     }
 }
