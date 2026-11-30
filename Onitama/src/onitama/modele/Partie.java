@@ -1,0 +1,75 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package onitama.modele;
+import onitama.modele.Joueur;
+import onitama.modele.Carte;
+import onitama.modele.Plateau;
+/**
+ *
+ * @author Marmotte En Tongs
+ */
+public class Partie {
+    private Plateau plateau;
+    private Joueur rouge;
+    private Joueur bleu;
+    private Joueur courant;
+    private Joueur gagnant;
+    private Carte attente;
+    private String motifVictoire;
+    
+    public void Partie(String nomR, String nomB, Carte[] tirage){
+        /*Attribue les cartes et cree la classe joueur*/
+        rouge = new Joueur(nomR,"rouge",new Carte[]{tirage[0],tirage[1]});
+        bleu = new Joueur(nomB,"rouge",new Carte[]{tirage[2],tirage[3]});
+        attente = tirage[4];
+        
+        /*Détermine le premier joueur*/
+        if(tirage[4].getSceau().equals("soleil")){
+            courant=rouge;
+        }
+        else{
+            courant=bleu;
+        }
+        gagnant=null;
+        motifVictoire="";
+        /*Creation du plateau*/
+        plateau = new Plateau();
+        plateau.initialiser();
+    }
+    public Plateau getPlateau() {
+    return this.plateau;
+    }
+
+    public Joueur getJoueur(String couleur) {
+        if (couleur.equals("rouge")) {
+            return this.rouge;
+        } else if (couleur.equals("bleu")) {
+            return this.bleu;
+        }
+        System.out.println("Invalide couleur");
+        return null;
+       
+    }
+
+    public Joueur getCourant() {
+        return this.courant;
+    }
+
+    public Carte getAttente() {
+        return this.attente;
+    }
+
+    public Joueur getGagnant() {
+        return this.gagnant;
+    }
+
+    public String getMotifVictoire() {
+        return this.motifVictoire;
+    }
+    public boolean estTerminee() {
+        /*Code tres propre*/
+        return gagnant!=null;
+    }
+}
