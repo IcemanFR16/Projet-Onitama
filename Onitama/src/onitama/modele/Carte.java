@@ -1,11 +1,5 @@
-
 package onitama.modele;
 
-/**
- *
- * @author Utilisateur
- */
-    
 public class Carte {
 
     private String nom;
@@ -15,7 +9,6 @@ public class Carte {
     public Carte(String nom, String sceau, int[][] motifs) {
         this.nom = nom;
         this.sceau = sceau;
-
         // Copie privée de chaque couple
         this.motifs = motifs;
     }
@@ -31,7 +24,7 @@ public class Carte {
     public boolean autorise(String couleur, int dl, int dc) {
 
         // Bleu inverse les deux signes
-        if (couleur.equals("Bleu")) {
+        if (couleur.equals("bleu")) {
             dl = -dl;
             dc = -dc;
         }
