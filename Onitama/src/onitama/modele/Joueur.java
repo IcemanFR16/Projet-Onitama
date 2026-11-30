@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package onitama.modele;
-import onitama.modele.carte.Carte; 
+import onitama.modele.Carte; 
 /**
  *
  * @author Marmotte En Tongs
