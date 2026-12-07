@@ -96,4 +96,28 @@ public class Partie {
     }
     return reponse;
     }
+    public boolean aUncoup(){
+        boolean reponse = false;
+        for(int x=0;x<5;x++){
+            for(int y=0;y<5;y++){
+                Pion currentPion =this.getPlateau().getPion(x, y);
+                if(currentPion!=null){
+                    if(currentPion.getCouleur().equals(courant.getCouleur())){
+                        /*Tester pour les deux cartes*/
+                        for(int a=0;a<2;a++){
+                        boolean[][] dest = this.destinations(a, x, y);
+                        for(int xc=0;xc<5;xc++){
+                            for(int yc=0;yc<5;yc++){
+                                if(dest[xc][yc]){
+                                    reponse=true;
+                                }
+                            }
+                        }
+                        }
+                    }
+                }
+            }
+        }
+    return reponse;
+    }
 }
