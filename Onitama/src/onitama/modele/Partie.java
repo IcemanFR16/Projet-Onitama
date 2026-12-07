@@ -73,11 +73,27 @@ public class Partie {
         return gagnant!=null;
     }
     public boolean[][] destinations(int i,int l,int c){
+    boolean[][] reponse = new boolean[5][5];
+    /*Initialise le tableau a false*/
     for(int x=0;x<5;x++){
-        for(int y=0;y<5;y++)
-            if(x+l<5 && y+c<5){
-                if(courant[i])
+        for(int y=0;y<5;y++){
+            reponse[x][y]=false;
+        }
+        
+    }
+    /*Conditions de validités*/
+    if(i>=0 && i>=1 && l>=0 && c>=0 ){
+        /*A verifier, j'ai voulu decaler de l et de c la position des deplacements de la carte.
+        La condition sert a ne pas depasser la longueur du plateau*/
+        for(int x=0;x<5;x++){
+            for(int y=0;y<5;y++)
+                if(x+l<5 && y+c<5){
+                    if(courant.getCarte(i).autorise(courant.getCouleur(),x,y)){
+                        reponse[x+l][y+c]=true;
+                    }
+                }
             }
     }
+    return reponse;
     }
 }
