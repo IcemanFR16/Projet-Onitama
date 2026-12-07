@@ -69,7 +69,15 @@ public class Partie {
         return this.motifVictoire;
     }
     public boolean estTerminee() {
-        /*Code tres propre*/
+        /*retourne le boolean*/
         return gagnant!=null;
+    }
+    public boolean[][] destinations(int i,int l,int c){
+    for(int x=0;x<5;x++){
+        for(int y=0;y<5;y++)
+            if(x+l<5 && y+c<5){
+                if(courant[i])
+            }
+    }
     }
 }
