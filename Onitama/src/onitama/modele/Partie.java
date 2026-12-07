@@ -89,7 +89,13 @@ public class Partie {
             for(int y=0;y<5;y++)
                 if(x+l<5 && y+c<5){
                     if(courant.getCarte(i).autorise(courant.getCouleur(),x,y)){
-                        reponse[x+l][y+c]=true;
+                        /*ATTENTION ! LE -2 ajouté ici rappelle queee le joueur est au centre de la carte*/
+                        if(this.getPlateau().getPion(x+l-2, y+c-2) !=null){
+                            if(!this.getPlateau().getPion(x+l-2, y+c-2).getCouleur().equals(courant.getCouleur())){
+                                reponse[x+l-2][y+c-2]=true;
+                            }
+                        }
+                        
                     }
                 }
             }
@@ -119,5 +125,34 @@ public class Partie {
             }
         }
     return reponse;
+    }
+    
+    public boolean Jouer(int i, int l,int c, int ld, int cd){
+        if(l<5 && l>=0 && c<5 && c>=0 && ld<5 && ld>=0 && cd<5 && cd>=0){
+            if(this.destinations(i,l,c)[ld][cd]){
+                if(this.getPlateau().getPion(ld,cd).estMaitre()){
+                    this.gagnant=courant;
+                    this.motifVictoire = "Le maitre a été capturé";
+                }
+                /*deplace le pion*/
+                this.getPlateau().placer(ld, cd, this.getPlateau().getPion(l,c));
+                this.getPlateau().placer(l,c,null);
+                this.finirTour(i);
+                return true;
+            }
+        
+        }
+        return false;
+        
+    }
+    public void finirTour(int i){
+                /*echange de carte*/
+                this.attente = this.getCourant().remplacerCarte(i, this.attente);
+                
+                /*Echange du joueur courant*/
+                if(this.courant==this.rouge){
+                    this.courant = this.bleu;
+                }
+                else{this.courant = this.rouge;}
     }
 }
