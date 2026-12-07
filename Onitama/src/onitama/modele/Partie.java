@@ -82,7 +82,7 @@ public class Partie {
         
     }
     /*Conditions de validités*/
-    if(i>=0 && i>=1 && l>=0 && c>=0 ){
+    if(i>=0 && i>=1 && l>=0 && c>=0 && !this.estTerminee() ){
         /*A verifier, j'ai voulu decaler de l et de c la position des deplacements de la carte.
         La condition sert a ne pas depasser la longueur du plateau*/
         for(int x=0;x<5;x++){
