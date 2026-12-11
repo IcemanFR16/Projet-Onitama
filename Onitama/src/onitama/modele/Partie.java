@@ -88,6 +88,45 @@ public class Partie {
     }
 
     /**
+     * Vérifie si le joueur actif possède au moins un déplacement valide
+     * avec l'une de ses deux cartes.
+     */
+    public boolean joueurActifPeutBouger() {
+        Carte[] main = joueurActif.getMain();
+        for (int c = 0; c < 2; c++) {
+            for (int l = 0; l < Plateau.TAILLE; l++) {
+                for (int col = 0; col < Plateau.TAILLE; col++) {
+                    Pion p = plateau.getPion(l, col);
+                    if (p != null && p.getProprietaire() == joueurActif) {
+                        boolean[][] acc = getCasesAccessibles(l, col, main[c]);
+                        for (int i = 0; i < Plateau.TAILLE; i++) {
+                            for (int j = 0; j < Plateau.TAILLE; j++) {
+                                if (acc[i][j]) {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Permet au joueur bloqué d'échanger une carte avec la carte neutre
+     * sans déplacer de pion, puis passe le tour.
+     */
+    public boolean passerTour(int indexCarte) {
+        if (vainqueur != null || joueurActifPeutBouger() || (indexCarte != 0 && indexCarte != 1)) {
+            return false;
+        }
+        echangerCarteAvecNeutre(indexCarte);
+        changerJoueurActif();
+        return true;
+    }
+
+    /**
      * Tente de jouer un coup complet : déplacement, capture éventuelle,
      * vérification de victoire, échange de cartes et changement de tour.
      *
