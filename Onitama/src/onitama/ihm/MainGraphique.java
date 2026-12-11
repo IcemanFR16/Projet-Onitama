@@ -1,19 +1,15 @@
+
 package onitama.ihm;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author Utilisateur
- */
+import javax.swing.SwingUtilities;
 public class MainGraphique {
-    public static void main(String[] args){
-        javax.swing.SwingUtilities.invokeLater(
-                ()-> new Fenetrejeu().setVisible(true));
+
+    public static void main(String[] args) {
+
+        SwingUtilities.invokeLater(() -> {
+            Fenetrejeu fenetre = new Fenetrejeu();
+            fenetre.setVisible(true);
+        });
+
     }
-    
-    
 }
