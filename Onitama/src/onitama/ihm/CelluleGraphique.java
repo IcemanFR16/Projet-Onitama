@@ -28,7 +28,7 @@ public class CelluleGraphique extends JButton {
 
         java.net.URL url =
             CelluleGraphique.class.getResource(
-                "/images/" + nom + ".png"
+                "/images/" + nom + ".jpg"
             );
 
         if (url == null) {
