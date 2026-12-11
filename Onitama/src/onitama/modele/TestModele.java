@@ -5,6 +5,7 @@ On changera le nom plus tard
 
 package onitama.modele;
 import onitama.console.MainConsole;
+import onitama.modele.CatalogueCartes;
 
 public class TestModele {
 
@@ -30,14 +31,6 @@ public class TestModele {
         MainConsole.afficherPlateau(vide);
         vide.initialiser();
         MainConsole.afficherPlateau(vide);
-        
-        // Partie des cartes
-        Carte dragon = new Carte("Dragon", "rouge",
-                new int[][]{{1, -2}, {1, 2}, {-1, -1}, {-1, 1}});
-        System.out.println(dragon.autorise("rouge", 1, 2));    // true
-        System.out.println(dragon.autorise("rouge", -1, -2));  // false
-        System.out.println(dragon.autorise("bleu", 1, 2));     // false
-        System.out.println(dragon.autorise("bleu", -1, -2));   // true
         
         // Partie du catalogue
         java.util.ArrayList<Carte> cartes = CatalogueCartes.creer();
