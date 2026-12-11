@@ -1,25 +1,31 @@
-/*
-En gros cette classe sert à définir les pions
-*/
-
 package onitama.modele;
+
+/**
+ * Représente un pion sur le plateau d'Onitama (Maître ou Étudiant)
+ * appartenant à l'un des deux joueurs.
+ */
 
 public class Pion {
 
-    private final String couleur; // "rouge" ou "bleu"
-    private final String role;    // "maitre" ou "disciple"
+    private final Joueur proprietaire;
+    private final boolean estMaitre;
 
-    public Pion(String couleur, String role) {
-        this.couleur = couleur;
-        this.role = role;
+    public Pion(Joueur proprietaire, boolean estMaitre) {
+        this.proprietaire = proprietaire;
+        this.estMaitre = estMaitre;
     }
 
-    public String getCouleur() {
-        return couleur;
+    public Joueur getProprietaire() {
+        return proprietaire;
     }
 
     public boolean estMaitre() {
-        return "maitre".equals(role);
+        return estMaitre;
+    }
+
+    @Override
+    public String toString() {
+        String role = estMaitre ? "M" : "E";
+        return role + proprietaire.getNumero();
     }
 }
-
