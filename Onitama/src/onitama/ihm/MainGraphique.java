@@ -7,7 +7,7 @@ public class MainGraphique {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
-            Fenetrejeu fenetre = new Fenetrejeu();
+            FenetreJeu fenetre = new FenetreJeu();
             fenetre.setVisible(true);
         });
 
